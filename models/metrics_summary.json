@@ -1,0 +1,603 @@
+{
+  "best_model_name": "LightGBM",
+  "cleaning_stats": {
+    "raw_rows": 541909,
+    "raw_columns": 8,
+    "missing_customer_id": 135080,
+    "missing_description": 1454,
+    "exact_duplicates_raw": 5268,
+    "cancelled_rows": 9288,
+    "non_product_code_rows": 2995,
+    "non_positive_qty_rows": 10624,
+    "non_positive_price_rows": 2517,
+    "duplicates_removed_after_filter": 5187,
+    "quantity_cap_995": 200.0,
+    "unit_price_cap_995": 16.95,
+    "quantity_outliers_capped": 1705,
+    "unit_price_outliers_capped": 793,
+    "cleaned_rows": 391150,
+    "retention_rate_pct": 72.18,
+    "unique_customers": 4334,
+    "unique_items": 3659,
+    "unique_invoices": 18402,
+    "unique_countries": 37,
+    "uk_transaction_share_pct": 89.19,
+    "total_revenue_gbp": 8737227.64,
+    "date_min": "2010-12-01 08:26:00",
+    "date_max": "2011-12-09 12:50:00"
+  },
+  "split_stats": {
+    "train_hist_rows": 223127,
+    "train_hist_users": 3314,
+    "train_hist_items": 3388,
+    "train_target_rows": 88121,
+    "train_overlap_users": 1477,
+    "train_candidate_pairs": 147700,
+    "train_positive_pairs": 15706,
+    "train_positive_rate_pct": 10.63,
+    "test_hist_rows": 311248,
+    "test_hist_users": 3970,
+    "test_hist_items": 3607,
+    "test_target_rows": 79902,
+    "test_overlap_users": 1540,
+    "test_candidate_pairs": 154000,
+    "test_positive_pairs": 15964,
+    "test_positive_rate_pct": 10.37
+  },
+  "feature_selection": {
+    "sample_size": 30000,
+    "feature_rankings": [
+      {
+        "feature": "ui_days_since_last_buy",
+        "mutual_info": 0.0667,
+        "mi_norm": 1.0,
+        "rf_importance": 0.1319,
+        "rf_norm": 0.8207,
+        "l1_abs_coef": 0.3962000012397766,
+        "l1_norm": 0.8508999943733215,
+        "combined_score": 0.8905
+      },
+      {
+        "feature": "ui_prev_bought_count",
+        "mutual_info": 0.0597,
+        "mi_norm": 0.8958,
+        "rf_importance": 0.1607,
+        "rf_norm": 1.0,
+        "l1_abs_coef": 0.28850001096725464,
+        "l1_norm": 0.619700014591217,
+        "combined_score": 0.8385
+      },
+      {
+        "feature": "ui_prev_qty_log",
+        "mutual_info": 0.0541,
+        "mi_norm": 0.8114,
+        "rf_importance": 0.1204,
+        "rf_norm": 0.7493,
+        "l1_abs_coef": 0.23309999704360962,
+        "l1_norm": 0.5005000233650208,
+        "combined_score": 0.6871
+      },
+      {
+        "feature": "ui_svd_score",
+        "mutual_info": 0.0481,
+        "mi_norm": 0.7217,
+        "rf_importance": 0.1357,
+        "rf_norm": 0.8443,
+        "l1_abs_coef": 0.1518000066280365,
+        "l1_norm": 0.32600000500679016,
+        "combined_score": 0.6307
+      },
+      {
+        "feature": "item_total_revenue_log",
+        "mutual_info": 0.0186,
+        "mi_norm": 0.2795,
+        "rf_importance": 0.0262,
+        "rf_norm": 0.1628,
+        "l1_abs_coef": 0.46380001306533813,
+        "l1_norm": 0.9961000084877014,
+        "combined_score": 0.4794
+      },
+      {
+        "feature": "item_recency_days",
+        "mutual_info": 0.0132,
+        "mi_norm": 0.1977,
+        "rf_importance": 0.0226,
+        "rf_norm": 0.1406,
+        "l1_abs_coef": 0.46560001373291016,
+        "l1_norm": 1.0,
+        "combined_score": 0.4461
+      },
+      {
+        "feature": "ui_item_knn_score",
+        "mutual_info": 0.0331,
+        "mi_norm": 0.4969,
+        "rf_importance": 0.0496,
+        "rf_norm": 0.3086,
+        "l1_abs_coef": 0.17810000479221344,
+        "l1_norm": 0.38260000944137573,
+        "combined_score": 0.3961
+      },
+      {
+        "feature": "user_avg_unit_price",
+        "mutual_info": 0.0398,
+        "mi_norm": 0.597,
+        "rf_importance": 0.0248,
+        "rf_norm": 0.154,
+        "l1_abs_coef": 0.1639000028371811,
+        "l1_norm": 0.35190001130104065,
+        "combined_score": 0.3676
+      },
+      {
+        "feature": "user_recency_days",
+        "mutual_info": 0.0432,
+        "mi_norm": 0.6479,
+        "rf_importance": 0.0221,
+        "rf_norm": 0.1376,
+        "l1_abs_coef": 0.14640000462532043,
+        "l1_norm": 0.314300000667572,
+        "combined_score": 0.3666
+      },
+      {
+        "feature": "user_monetary_log",
+        "mutual_info": 0.0432,
+        "mi_norm": 0.6482,
+        "rf_importance": 0.0277,
+        "rf_norm": 0.1724,
+        "l1_abs_coef": 0.10599999874830246,
+        "l1_norm": 0.22759999334812164,
+        "combined_score": 0.3494
+      },
+      {
+        "feature": "ui_content_tfidf_score",
+        "mutual_info": 0.017,
+        "mi_norm": 0.2555,
+        "rf_importance": 0.041,
+        "rf_norm": 0.2551,
+        "l1_abs_coef": 0.2451000064611435,
+        "l1_norm": 0.5264999866485596,
+        "combined_score": 0.3457
+      },
+      {
+        "feature": "user_avg_order_value_log",
+        "mutual_info": 0.0417,
+        "mi_norm": 0.6252,
+        "rf_importance": 0.0183,
+        "rf_norm": 0.1136,
+        "l1_abs_coef": 0.0731000006198883,
+        "l1_norm": 0.15710000693798065,
+        "combined_score": 0.2986
+      },
+      {
+        "feature": "user_avg_basket_size",
+        "mutual_info": 0.0283,
+        "mi_norm": 0.4242,
+        "rf_importance": 0.0215,
+        "rf_norm": 0.1338,
+        "l1_abs_coef": 0.13210000097751617,
+        "l1_norm": 0.28369998931884766,
+        "combined_score": 0.2805
+      },
+      {
+        "feature": "user_tenure_days",
+        "mutual_info": 0.037,
+        "mi_norm": 0.5555,
+        "rf_importance": 0.0205,
+        "rf_norm": 0.1273,
+        "l1_abs_coef": 0.05270000174641609,
+        "l1_norm": 0.11320000141859055,
+        "combined_score": 0.2654
+      },
+      {
+        "feature": "item_avg_price",
+        "mutual_info": 0.0199,
+        "mi_norm": 0.2992,
+        "rf_importance": 0.016,
+        "rf_norm": 0.0993,
+        "l1_abs_coef": 0.164000004529953,
+        "l1_norm": 0.3522000014781952,
+        "combined_score": 0.2502
+      },
+      {
+        "feature": "user_unique_items",
+        "mutual_info": 0.0222,
+        "mi_norm": 0.3335,
+        "rf_importance": 0.0313,
+        "rf_norm": 0.1946,
+        "l1_abs_coef": 0.08649999648332596,
+        "l1_norm": 0.18569999933242798,
+        "combined_score": 0.2379
+      },
+      {
+        "feature": "item_unique_buyers_log",
+        "mutual_info": 0.0148,
+        "mi_norm": 0.2217,
+        "rf_importance": 0.0205,
+        "rf_norm": 0.1274,
+        "l1_abs_coef": 0.14579999446868896,
+        "l1_norm": 0.31310001015663147,
+        "combined_score": 0.2207
+      },
+      {
+        "feature": "ui_price_ratio",
+        "mutual_info": 0.004,
+        "mi_norm": 0.0599,
+        "rf_importance": 0.0179,
+        "rf_norm": 0.1115,
+        "l1_abs_coef": 0.22669999301433563,
+        "l1_norm": 0.4867999851703644,
+        "combined_score": 0.2194
+      },
+      {
+        "feature": "ui_popularity_score",
+        "mutual_info": 0.0149,
+        "mi_norm": 0.224,
+        "rf_importance": 0.0193,
+        "rf_norm": 0.12,
+        "l1_abs_coef": 0.14579999446868896,
+        "l1_norm": 0.31310001015663147,
+        "combined_score": 0.219
+      },
+      {
+        "feature": "item_popularity_rank_pct",
+        "mutual_info": 0.0141,
+        "mi_norm": 0.2108,
+        "rf_importance": 0.0198,
+        "rf_norm": 0.1235,
+        "l1_abs_coef": 0.10939999669790268,
+        "l1_norm": 0.23499999940395355,
+        "combined_score": 0.1898
+      },
+      {
+        "feature": "item_purchase_count_log",
+        "mutual_info": 0.0164,
+        "mi_norm": 0.2458,
+        "rf_importance": 0.032,
+        "rf_norm": 0.1991,
+        "l1_abs_coef": 0.0,
+        "l1_norm": 0.0,
+        "combined_score": 0.1483
+      },
+      {
+        "feature": "user_spend_tier_code",
+        "mutual_info": 0.0096,
+        "mi_norm": 0.1443,
+        "rf_importance": 0.0025,
+        "rf_norm": 0.0154,
+        "l1_abs_coef": 0.09629999846220016,
+        "l1_norm": 0.20679999887943268,
+        "combined_score": 0.1222
+      },
+      {
+        "feature": "user_frequency_orders",
+        "mutual_info": 0.0105,
+        "mi_norm": 0.1572,
+        "rf_importance": 0.015,
+        "rf_norm": 0.0933,
+        "l1_abs_coef": 0.03790000081062317,
+        "l1_norm": 0.08139999955892563,
+        "combined_score": 0.1106
+      },
+      {
+        "feature": "user_is_uk",
+        "mutual_info": 0.0017,
+        "mi_norm": 0.0262,
+        "rf_importance": 0.0019,
+        "rf_norm": 0.0121,
+        "l1_abs_coef": 0.05660000070929527,
+        "l1_norm": 0.1216999962925911,
+        "combined_score": 0.0533
+      },
+      {
+        "feature": "item_is_long_tail",
+        "mutual_info": 0.0075,
+        "mi_norm": 0.1129,
+        "rf_importance": 0.001,
+        "rf_norm": 0.0062,
+        "l1_abs_coef": 0.0,
+        "l1_norm": 0.0,
+        "combined_score": 0.0397
+      }
+    ],
+    "selected_features_top15": [
+      "ui_days_since_last_buy",
+      "ui_prev_bought_count",
+      "ui_prev_qty_log",
+      "ui_svd_score",
+      "item_total_revenue_log",
+      "item_recency_days",
+      "ui_item_knn_score",
+      "user_avg_unit_price",
+      "user_recency_days",
+      "user_monetary_log",
+      "ui_content_tfidf_score",
+      "user_avg_order_value_log",
+      "user_avg_basket_size",
+      "user_tenure_days",
+      "item_avg_price"
+    ],
+    "pca_n_components_90pct": 11,
+    "pca_n_components_95pct": 14,
+    "pca_pc1_var_pct": 26.5,
+    "pca_pc2_var_pct": 22.11,
+    "tsne_sample_size": 2000,
+    "kmeans_silhouette_k4": 0.3014,
+    "figures": {
+      "feature_selection_and_pca": "/workspace/ecommerce-capstone/reports/figures/03_feature_selection_and_pca.png",
+      "tsne_customer_segments": "/workspace/ecommerce-capstone/reports/figures/04_tsne_customer_segments.png"
+    }
+  },
+  "ranking_summary": {
+    "Popularity Baseline": {
+      "precision@10": 0.0844,
+      "recall@10": 0.0315,
+      "ndcg@10": 0.092,
+      "map@10": 0.0398,
+      "hit_rate@10": 0.4877,
+      "catalog_coverage@10": 0.0205,
+      "long_tail_share@10": 0.0,
+      "n_eval_users": 1540
+    },
+    "Content-Based (TF-IDF)": {
+      "precision@10": 0.1589,
+      "recall@10": 0.0881,
+      "ndcg@10": 0.1893,
+      "map@10": 0.1122,
+      "hit_rate@10": 0.5851,
+      "catalog_coverage@10": 0.5323,
+      "long_tail_share@10": 0.3974,
+      "n_eval_users": 1540
+    },
+    "Item-KNN CF": {
+      "precision@10": 0.1651,
+      "recall@10": 0.0723,
+      "ndcg@10": 0.1789,
+      "map@10": 0.1047,
+      "hit_rate@10": 0.5747,
+      "catalog_coverage@10": 0.2495,
+      "long_tail_share@10": 0.0545,
+      "n_eval_users": 1540
+    },
+    "TruncatedSVD MF": {
+      "precision@10": 0.2333,
+      "recall@10": 0.1117,
+      "ndcg@10": 0.2709,
+      "map@10": 0.1715,
+      "hit_rate@10": 0.724,
+      "catalog_coverage@10": 0.1142,
+      "long_tail_share@10": 0.0045,
+      "n_eval_users": 1540
+    },
+    "Logistic Regression": {
+      "precision@10": 0.2997,
+      "recall@10": 0.1655,
+      "ndcg@10": 0.3487,
+      "map@10": 0.2367,
+      "hit_rate@10": 0.8065,
+      "catalog_coverage@10": 0.377,
+      "long_tail_share@10": 0.1097,
+      "n_eval_users": 1540
+    },
+    "Decision Tree": {
+      "precision@10": 0.2827,
+      "recall@10": 0.1556,
+      "ndcg@10": 0.3261,
+      "map@10": 0.2138,
+      "hit_rate@10": 0.8136,
+      "catalog_coverage@10": 0.4464,
+      "long_tail_share@10": 0.1214,
+      "n_eval_users": 1540
+    },
+    "Random Forest": {
+      "precision@10": 0.3056,
+      "recall@10": 0.1696,
+      "ndcg@10": 0.3553,
+      "map@10": 0.2416,
+      "hit_rate@10": 0.826,
+      "catalog_coverage@10": 0.4009,
+      "long_tail_share@10": 0.0954,
+      "n_eval_users": 1540
+    },
+    "XGBoost": {
+      "precision@10": 0.3064,
+      "recall@10": 0.1695,
+      "ndcg@10": 0.3571,
+      "map@10": 0.2418,
+      "hit_rate@10": 0.8266,
+      "catalog_coverage@10": 0.4134,
+      "long_tail_share@10": 0.1294,
+      "n_eval_users": 1540
+    },
+    "LightGBM": {
+      "precision@10": 0.3078,
+      "recall@10": 0.1696,
+      "ndcg@10": 0.3588,
+      "map@10": 0.2428,
+      "hit_rate@10": 0.8273,
+      "catalog_coverage@10": 0.4111,
+      "long_tail_share@10": 0.1254,
+      "n_eval_users": 1540
+    }
+  },
+  "classification_summary": {
+    "Logistic Regression": {
+      "roc_auc": 0.815,
+      "pr_auc": 0.3685,
+      "f1_at_0.5": 0.2663,
+      "f1_optimal": 0.412,
+      "optimal_threshold": 0.2073,
+      "log_loss": 0.2714
+    },
+    "Decision Tree": {
+      "roc_auc": 0.8037,
+      "pr_auc": 0.3461,
+      "f1_at_0.5": 0.267,
+      "f1_optimal": 0.3941,
+      "optimal_threshold": 0.1646,
+      "log_loss": 0.2777
+    },
+    "Random Forest": {
+      "roc_auc": 0.8241,
+      "pr_auc": 0.3805,
+      "f1_at_0.5": 0.2478,
+      "f1_optimal": 0.4175,
+      "optimal_threshold": 0.2477,
+      "log_loss": 0.2651
+    },
+    "XGBoost": {
+      "roc_auc": 0.8254,
+      "pr_auc": 0.3816,
+      "f1_at_0.5": 0.2917,
+      "f1_optimal": 0.4163,
+      "optimal_threshold": 0.2238,
+      "log_loss": 0.2653
+    },
+    "LightGBM": {
+      "roc_auc": 0.826,
+      "pr_auc": 0.3845,
+      "f1_at_0.5": 0.2897,
+      "f1_optimal": 0.4192,
+      "optimal_threshold": 0.2283,
+      "log_loss": 0.2646
+    }
+  },
+  "overfitting_audit": {
+    "Logistic Regression": {
+      "train_roc_auc": 0.8233,
+      "test_roc_auc": 0.815,
+      "auc_gap": 0.0083,
+      "train_log_loss": 0.2663,
+      "test_log_loss": 0.2714
+    },
+    "Decision Tree": {
+      "train_roc_auc": 0.8392,
+      "test_roc_auc": 0.8037,
+      "auc_gap": 0.0355,
+      "train_log_loss": 0.2552,
+      "test_log_loss": 0.2777
+    },
+    "Random Forest": {
+      "train_roc_auc": 0.8865,
+      "test_roc_auc": 0.8241,
+      "auc_gap": 0.0624,
+      "train_log_loss": 0.2315,
+      "test_log_loss": 0.2651
+    },
+    "XGBoost": {
+      "train_roc_auc": 0.8964,
+      "test_roc_auc": 0.8254,
+      "auc_gap": 0.071,
+      "train_log_loss": 0.2185,
+      "test_log_loss": 0.2653
+    },
+    "LightGBM": {
+      "train_roc_auc": 0.8849,
+      "test_roc_auc": 0.826,
+      "auc_gap": 0.0589,
+      "train_log_loss": 0.2268,
+      "test_log_loss": 0.2646
+    }
+  },
+  "explainability": {
+    "model_explained": "LightGBM",
+    "shap_sample_size": 2000,
+    "pdp_sample_size": 1500,
+    "top_10_shap_features": [
+      {
+        "feature": "ui_prev_bought_count",
+        "mean_abs_shap": 0.5074
+      },
+      {
+        "feature": "ui_svd_score",
+        "mean_abs_shap": 0.3795
+      },
+      {
+        "feature": "item_recency_days",
+        "mean_abs_shap": 0.3104
+      },
+      {
+        "feature": "ui_prev_qty_log",
+        "mean_abs_shap": 0.2339
+      },
+      {
+        "feature": "ui_days_since_last_buy",
+        "mean_abs_shap": 0.1557
+      },
+      {
+        "feature": "user_tenure_days",
+        "mean_abs_shap": 0.1502
+      },
+      {
+        "feature": "ui_content_tfidf_score",
+        "mean_abs_shap": 0.1484
+      },
+      {
+        "feature": "ui_item_knn_score",
+        "mean_abs_shap": 0.1392
+      },
+      {
+        "feature": "user_avg_basket_size",
+        "mean_abs_shap": 0.1174
+      },
+      {
+        "feature": "user_recency_days",
+        "mean_abs_shap": 0.1118
+      }
+    ],
+    "pdp_features": [
+      "ui_prev_bought_count",
+      "ui_svd_score"
+    ],
+    "local_example": {
+      "customer_id": 12415,
+      "stock_code": "22629",
+      "predicted_prob": 0.5836,
+      "true_label": 1,
+      "lime_top_weights": [
+        {
+          "rule": "ui_prev_bought_count > 1.00",
+          "weight": 0.1629
+        },
+        {
+          "rule": "ui_svd_score > 0.25",
+          "weight": 0.0935
+        },
+        {
+          "rule": "ui_prev_qty_log > 1.95",
+          "weight": 0.0418
+        },
+        {
+          "rule": "ui_days_since_last_buy <= 118.49",
+          "weight": 0.0379
+        },
+        {
+          "rule": "ui_item_knn_score > 1.46",
+          "weight": 0.0258
+        },
+        {
+          "rule": "user_avg_basket_size > 27.00",
+          "weight": 0.0255
+        }
+      ]
+    },
+    "figures": {
+      "shap_summary": "/workspace/ecommerce-capstone/reports/figures/07_shap_summary.png",
+      "shap_waterfall": "/workspace/ecommerce-capstone/reports/figures/08_shap_waterfall_and_lime.png",
+      "lime_explanation": "/workspace/ecommerce-capstone/reports/figures/08b_lime_explanation.png",
+      "pdp_ice_plots": "/workspace/ecommerce-capstone/reports/figures/09_pdp_ice_plots.png"
+    }
+  },
+  "figures": {
+    "eda_monthly_trends": "/workspace/ecommerce-capstone/reports/figures/01_eda_monthly_trends.png",
+    "eda_distributions": "/workspace/ecommerce-capstone/reports/figures/02_eda_distributions.png",
+    "feature_selection_and_pca": "/workspace/ecommerce-capstone/reports/figures/03_feature_selection_and_pca.png",
+    "tsne_customer_segments": "/workspace/ecommerce-capstone/reports/figures/04_tsne_customer_segments.png",
+    "model_comparison_ranking": "/workspace/ecommerce-capstone/reports/figures/05_model_comparison_ranking.png",
+    "roc_pr_curves": "/workspace/ecommerce-capstone/reports/figures/06_roc_pr_curves.png",
+    "shap_summary": "/workspace/ecommerce-capstone/reports/figures/07_shap_summary.png",
+    "shap_waterfall": "/workspace/ecommerce-capstone/reports/figures/08_shap_waterfall_and_lime.png",
+    "lime_explanation": "/workspace/ecommerce-capstone/reports/figures/08b_lime_explanation.png",
+    "pdp_ice_plots": "/workspace/ecommerce-capstone/reports/figures/09_pdp_ice_plots.png",
+    "fairness_audit_mitigation": "/workspace/ecommerce-capstone/reports/figures/10_fairness_audit_mitigation.png"
+  },
+  "runtime_seconds": 39.03
+}

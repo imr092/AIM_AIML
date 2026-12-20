@@ -1,0 +1,102 @@
+[
+  {
+    "variable": "InvoiceNo",
+    "role": "Identifier",
+    "type": "Nominal (String)",
+    "unit": "N/A",
+    "allowed_values": "6-digit integer string; prefix 'C' denotes cancellation (removed in cleaning)",
+    "raw_missing": 0,
+    "raw_unique": 25900,
+    "description": "Unique transaction invoice number assigned to each order."
+  },
+  {
+    "variable": "StockCode",
+    "role": "Item ID",
+    "type": "Nominal (String)",
+    "unit": "N/A",
+    "allowed_values": "5-digit product code with optional letter suffix (regex ^\\d{5}[A-Za-z]*$)",
+    "raw_missing": 0,
+    "raw_unique": 4070,
+    "description": "Unique product (SKU) identifier; non-product fees (POST, DOT, M, BANK CHARGES) removed."
+  },
+  {
+    "variable": "Description",
+    "role": "Text Feature",
+    "type": "Text (String)",
+    "unit": "N/A",
+    "allowed_values": "Non-empty uppercase English product name",
+    "raw_missing": 1454,
+    "raw_unique": 4223,
+    "description": "Product name used for TF-IDF content-based similarity features."
+  },
+  {
+    "variable": "Quantity",
+    "role": "Numeric Feature",
+    "type": "Discrete Integer",
+    "unit": "Units per line item",
+    "allowed_values": "Positive integers (>0); winsorized at 99.5th pct (200) for feature aggregation",
+    "raw_missing": 0,
+    "raw_unique": 722,
+    "description": "Number of units of each product purchased per transaction line."
+  },
+  {
+    "variable": "InvoiceDate",
+    "role": "Temporal Index",
+    "type": "Datetime (Timestamp)",
+    "unit": "YYYY-MM-DD HH:MM:SS",
+    "allowed_values": "2010-12-01 08:26:00 to 2011-12-09 12:50:00",
+    "raw_missing": 0,
+    "raw_unique": 23260,
+    "description": "Exact date and time the invoice was generated; governs strict temporal splitting."
+  },
+  {
+    "variable": "UnitPrice",
+    "role": "Numeric Feature",
+    "type": "Continuous Float",
+    "unit": "GBP (\u00a3)",
+    "allowed_values": "Positive float (>0); winsorized at 99.5th pct (\u00a316.95) for feature aggregation",
+    "raw_missing": 0,
+    "raw_unique": 1630,
+    "description": "Product unit price in British Pounds Sterling."
+  },
+  {
+    "variable": "CustomerID",
+    "role": "User ID",
+    "type": "Nominal (Integer ID)",
+    "unit": "N/A",
+    "allowed_values": "5-digit integer customer identifier (non-null required for personalization)",
+    "raw_missing": 135080,
+    "raw_unique": 4372,
+    "description": "Unique customer identifier; 135,080 guest/missing rows removed before personalized modeling."
+  },
+  {
+    "variable": "Country",
+    "role": "Sensitive / Geographic Attribute",
+    "type": "Nominal (String)",
+    "unit": "N/A",
+    "allowed_values": "37 countries (89.2% United Kingdom, 10.8% International)",
+    "raw_missing": 0,
+    "raw_unique": 38,
+    "description": "Customer country of residence; used for geographic fairness auditing (UK vs. International)."
+  },
+  {
+    "variable": "TotalPrice",
+    "role": "Derived Feature",
+    "type": "Continuous Float",
+    "unit": "GBP (\u00a3)",
+    "allowed_values": "Quantity * UnitPrice (> 0)",
+    "raw_missing": 0,
+    "raw_unique": 2855,
+    "description": "Derived line-item gross revenue used for RFM Monetary value and business KPIs."
+  },
+  {
+    "variable": "Target (y)",
+    "role": "Supervised Label",
+    "type": "Binary Integer",
+    "unit": "{0, 1}",
+    "allowed_values": "1 = user purchased candidate item in future target window; 0 = not purchased",
+    "raw_missing": 0,
+    "raw_unique": 2,
+    "description": "Future purchase indicator for two-stage candidate re-ranking under strict temporal holdout."
+  }
+]

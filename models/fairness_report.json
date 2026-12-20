@@ -1,0 +1,280 @@
+{
+  "global_threshold": 0.3261,
+  "debias_alpha": 0.35,
+  "calibrated_thresholds": {
+    "geographic_market": {
+      "International": 0.3635,
+      "UK": 0.3206
+    },
+    "spending_tier": {
+      "High": 0.4232,
+      "Low": 0.1481,
+      "Mid": 0.2312
+    },
+    "user_tenure": {
+      "New/Single-Order": 0.1803,
+      "Repeat": 0.3635
+    }
+  },
+  "ranking_before": {
+    "precision@10": 0.3078,
+    "recall@10": 0.1696,
+    "ndcg@10": 0.3588,
+    "map@10": 0.2428,
+    "hit_rate@10": 0.8273,
+    "catalog_coverage@10": 0.4111,
+    "long_tail_share@10": 0.1254,
+    "n_eval_users": 1540
+  },
+  "ranking_after_debiasing": {
+    "precision@10": 0.3053,
+    "recall@10": 0.1677,
+    "ndcg@10": 0.3548,
+    "map@10": 0.2397,
+    "hit_rate@10": 0.8253,
+    "catalog_coverage@10": 0.4414,
+    "long_tail_share@10": 0.1516,
+    "n_eval_users": 1540
+  },
+  "before_mitigation": {
+    "geographic_market": {
+      "groups": {
+        "International": {
+          "n_pairs": 15000,
+          "n_users": 150,
+          "positive_rate_true": 0.1007,
+          "selection_rate": 0.1249,
+          "tpr": 0.4295,
+          "fpr": 0.0908,
+          "ndcg@10": 0.3589,
+          "recall@10": 0.1697
+        },
+        "UK": {
+          "n_pairs": 139000,
+          "n_users": 1390,
+          "positive_rate_true": 0.104,
+          "selection_rate": 0.0973,
+          "tpr": 0.3799,
+          "fpr": 0.0645,
+          "ndcg@10": 0.3588,
+          "recall@10": 0.1696
+        }
+      },
+      "demographic_parity_diff": 0.0276,
+      "disparate_impact_ratio": 0.779,
+      "equalized_odds_diff": 0.0496
+    },
+    "spending_tier": {
+      "groups": {
+        "High": {
+          "n_pairs": 80500,
+          "n_users": 805,
+          "positive_rate_true": 0.1328,
+          "selection_rate": 0.1587,
+          "tpr": 0.4957,
+          "fpr": 0.1071,
+          "ndcg@10": 0.4262,
+          "recall@10": 0.1715
+        },
+        "Low": {
+          "n_pairs": 29200,
+          "n_users": 292,
+          "positive_rate_true": 0.0547,
+          "selection_rate": 0.0162,
+          "tpr": 0.1008,
+          "fpr": 0.0113,
+          "ndcg@10": 0.257,
+          "recall@10": 0.176
+        },
+        "Mid": {
+          "n_pairs": 44300,
+          "n_users": 443,
+          "positive_rate_true": 0.083,
+          "selection_rate": 0.0485,
+          "tpr": 0.1849,
+          "fpr": 0.0361,
+          "ndcg@10": 0.3035,
+          "recall@10": 0.1618
+        }
+      },
+      "demographic_parity_diff": 0.1425,
+      "disparate_impact_ratio": 0.1021,
+      "equalized_odds_diff": 0.3949
+    },
+    "user_tenure": {
+      "groups": {
+        "New/Single-Order": {
+          "n_pairs": 32400,
+          "n_users": 324,
+          "positive_rate_true": 0.0664,
+          "selection_rate": 0.0211,
+          "tpr": 0.0892,
+          "fpr": 0.0162,
+          "ndcg@10": 0.2521,
+          "recall@10": 0.1505
+        },
+        "Repeat": {
+          "n_pairs": 121600,
+          "n_users": 1216,
+          "positive_rate_true": 0.1136,
+          "selection_rate": 0.121,
+          "tpr": 0.4306,
+          "fpr": 0.0814,
+          "ndcg@10": 0.3872,
+          "recall@10": 0.1747
+        }
+      },
+      "demographic_parity_diff": 0.0999,
+      "disparate_impact_ratio": 0.1744,
+      "equalized_odds_diff": 0.3414
+    },
+    "item_popularity": {
+      "groups": {
+        "Head (Top 20%)": {
+          "n_pairs": 117977,
+          "n_users": 1540,
+          "positive_rate_true": 0.1142,
+          "selection_rate": 0.1186,
+          "tpr": 0.4159,
+          "fpr": 0.0803,
+          "ndcg@10": 0.3588,
+          "recall@10": 0.1696
+        },
+        "Long-Tail (Bottom 80%)": {
+          "n_pairs": 36023,
+          "n_users": 1540,
+          "positive_rate_true": 0.0691,
+          "selection_rate": 0.039,
+          "tpr": 0.215,
+          "fpr": 0.0259,
+          "ndcg@10": 0.3588,
+          "recall@10": 0.1696
+        }
+      },
+      "demographic_parity_diff": 0.0796,
+      "disparate_impact_ratio": 0.3288,
+      "equalized_odds_diff": 0.2009
+    }
+  },
+  "after_mitigation": {
+    "geographic_market": {
+      "groups": {
+        "International": {
+          "n_pairs": 15000,
+          "n_users": 150,
+          "positive_rate_true": 0.1007,
+          "selection_rate": 0.1,
+          "tpr": 0.3706,
+          "fpr": 0.0697,
+          "ndcg@10": 0.3576,
+          "recall@10": 0.1681
+        },
+        "UK": {
+          "n_pairs": 139000,
+          "n_users": 1390,
+          "positive_rate_true": 0.104,
+          "selection_rate": 0.1,
+          "tpr": 0.3874,
+          "fpr": 0.0666,
+          "ndcg@10": 0.3545,
+          "recall@10": 0.1677
+        }
+      },
+      "demographic_parity_diff": 0.0,
+      "disparate_impact_ratio": 1.0,
+      "equalized_odds_diff": 0.0168
+    },
+    "spending_tier": {
+      "groups": {
+        "High": {
+          "n_pairs": 80500,
+          "n_users": 805,
+          "positive_rate_true": 0.1328,
+          "selection_rate": 0.1,
+          "tpr": 0.3652,
+          "fpr": 0.0594,
+          "ndcg@10": 0.4231,
+          "recall@10": 0.1699
+        },
+        "Low": {
+          "n_pairs": 29200,
+          "n_users": 292,
+          "positive_rate_true": 0.0547,
+          "selection_rate": 0.1,
+          "tpr": 0.3795,
+          "fpr": 0.0838,
+          "ndcg@10": 0.2536,
+          "recall@10": 0.1751
+        },
+        "Mid": {
+          "n_pairs": 44300,
+          "n_users": 443,
+          "positive_rate_true": 0.083,
+          "selection_rate": 0.1,
+          "tpr": 0.3492,
+          "fpr": 0.0774,
+          "ndcg@10": 0.2976,
+          "recall@10": 0.1589
+        }
+      },
+      "demographic_parity_diff": 0.0,
+      "disparate_impact_ratio": 1.0,
+      "equalized_odds_diff": 0.0303
+    },
+    "user_tenure": {
+      "groups": {
+        "New/Single-Order": {
+          "n_pairs": 32400,
+          "n_users": 324,
+          "positive_rate_true": 0.0664,
+          "selection_rate": 0.1,
+          "tpr": 0.3322,
+          "fpr": 0.0835,
+          "ndcg@10": 0.2444,
+          "recall@10": 0.1472
+        },
+        "Repeat": {
+          "n_pairs": 121600,
+          "n_users": 1216,
+          "positive_rate_true": 0.1136,
+          "selection_rate": 0.1,
+          "tpr": 0.3798,
+          "fpr": 0.0641,
+          "ndcg@10": 0.3843,
+          "recall@10": 0.1732
+        }
+      },
+      "demographic_parity_diff": 0.0,
+      "disparate_impact_ratio": 1.0,
+      "equalized_odds_diff": 0.0476
+    },
+    "item_popularity": {
+      "groups": {
+        "Head (Top 20%)": {
+          "n_pairs": 117977,
+          "n_users": 1540,
+          "positive_rate_true": 0.1142,
+          "selection_rate": 0.1161,
+          "tpr": 0.4098,
+          "fpr": 0.0782,
+          "ndcg@10": 0.3548,
+          "recall@10": 0.1677
+        },
+        "Long-Tail (Bottom 80%)": {
+          "n_pairs": 36023,
+          "n_users": 1540,
+          "positive_rate_true": 0.0691,
+          "selection_rate": 0.0472,
+          "tpr": 0.2468,
+          "fpr": 0.0324,
+          "ndcg@10": 0.3548,
+          "recall@10": 0.1677
+        }
+      },
+      "demographic_parity_diff": 0.0689,
+      "disparate_impact_ratio": 0.4065,
+      "equalized_odds_diff": 0.163
+    }
+  },
+  "figure": "/workspace/ecommerce-capstone/reports/figures/10_fairness_audit_mitigation.png"
+}

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+
+# Submission archive (uploaded separately to the learning platform)
+MINGFENG_SHAN_Pillar5_Capstone_Code.zip
+*.zip
+
+# Files larger than 50 MB (GitHub warning threshold); regenerate with: python -m src.pipeline
+models/serving_state.joblib

@@ -1,0 +1,49 @@
+{
+  "run_timestamp_utc": "2026-12-20T02:48:00.568333+00:00",
+  "random_seed": 42,
+  "config": {
+    "project": {
+      "name": "eCommerce Product Recommendation System",
+      "author": "Roger",
+      "random_seed": 42
+    },
+    "data": {
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00352/Online%20Retail.xlsx",
+      "citation": "Chen, D., Sain, S. L., & Guo, K. (2012). Data mining for the online retail industry: A case study of RFM model-based customer segmentation using data mining. Journal of Database Marketing & Customer Strategy Management, 19(3), 197-208.",
+      "raw_xlsx": "data/raw/Online_Retail.xlsx",
+      "raw_csv": "data/raw/online_retail_raw.csv",
+      "cleaned_csv": "data/processed/cleaned_transactions.csv"
+    },
+    "preprocessing": {
+      "outlier_quantile_cap": 0.995,
+      "train_hist_end": "2011-09-01",
+      "train_target_end": "2011-11-01",
+      "test_hist_end": "2011-11-01",
+      "test_target_end": "2012-01-01"
+    },
+    "candidates": {
+      "pool_size": 100,
+      "svd_components": 32,
+      "tfidf_max_features": 500,
+      "knn_top_k": 40
+    },
+    "evaluation": {
+      "top_k": 10,
+      "long_tail_percentile": 0.8
+    },
+    "explainability": {
+      "shap_sample_size": 2000,
+      "lime_background_size": 1000,
+      "pdp_sample_size": 1500
+    },
+    "fairness": {
+      "debias_alpha": 0.35,
+      "head_item_percentile": 0.2,
+      "threshold_target_rate": null
+    }
+  },
+  "best_model_name": "LightGBM",
+  "best_ndcg_at_10": 0.3588,
+  "best_roc_auc": 0.826,
+  "runtime_seconds": 39.03
+}
